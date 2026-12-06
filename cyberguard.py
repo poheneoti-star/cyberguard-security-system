@@ -30,11 +30,11 @@ if type(username) == str and type(age) == int and type(login_risk_ratio) == floa
     print("\nAccount data types verified.")
 
 if password_length < 8:
-    password_assessment = "WEAK"
+    strength_assessment = "WEAK"
 elif password_length <= 11:
-    password_assessment = "MODERATE"
+    strength_assessment = "MODERATE"
 else:
-    password_assessment = "STRONG"
+    strength_assessment = "STRONG"
 
 if failed_login_attempts == 0:
     login_threat_message = "[INFO] No failed login attempts detected."
@@ -81,7 +81,7 @@ else:
 print()
 print("SECURITY ANALYSIS")
 print("----------------------------------------")
-print("Password Assessment:", password_assessment)
+print("Password Assessment:", strength_assessment)
 print("Failed Login Attempts:", failed_login_attempts)
 print("Login Risk Ratio:", login_risk_ratio)
 print()
