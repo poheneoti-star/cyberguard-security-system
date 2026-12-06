@@ -19,7 +19,7 @@ password = input(str("Password: "))
 age = int(input("Age: "))
 IP_address = input("IP: ")
 failed_login_attempts = int(input("Failed Login Attempts: "))
-account_status_answer = input("Account Status (Active/Inactive): ")
+account_status_answer = input("Account Status (Active/Inactive): ").strip().lower()
 
 if account_status_answer == "active":
     account_status = True
