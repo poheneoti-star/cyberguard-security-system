@@ -13,7 +13,7 @@ print()
 
 username = str(input("Username: "))
 email_address = str(input("Email address: "))
-password = str(input("Password: "))
+password_length = len(str(input("Password: ")))
 age = int(input("Age: "))
 ip_address = str(input("IP address: "))
 failed_login_attempts = int(input("Failed login attempts: "))
@@ -29,9 +29,9 @@ login_risk_ratio = float(failed_login_attempts) / 5.0
 if type(username) == str and type(age) == int and type(login_risk_ratio) == float and type(account_active) == bool:
     print("\nAccount data types verified.")
 
-if len(password) < 8:
+if password_length < 8:
     password_assessment = "WEAK"
-elif len(password) <= 11:
+elif password_length <= 11:
     password_assessment = "MODERATE"
 else:
     password_assessment = "STRONG"
