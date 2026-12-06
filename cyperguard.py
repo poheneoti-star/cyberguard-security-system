@@ -47,18 +47,6 @@ elif password_length <= 11:
 else:
     password_assessment = "STRONG"
 
-threats = []
-if failed_login_attempts >= 5:
-    threats.append("[CRITICAL] Multiple failed login attempts!")
-    threats.append("[WARNING] Possible brute-force attack detected.")
-elif failed_login_attempts > 0:
-    threats.append("[WARNING] Failed login attempts detected.")
-
-if password_assessment == "WEAK":
-    threats.append("[WARNING] Weak password detected.")
-elif password_assessment == "MODERATE":
-    threats.append("[WARNING] Password could be stronger.")
-
 if failed_login_attempts >= 5:
     threat_level = "HIGH"
     recommendation = (
@@ -86,7 +74,10 @@ print(f"Username: {userName}")
 print(f"Email: {email}")
 print(f"Age: {age}")
 print(f"IP Address: {IP_address}")
-account_status_label = "ACTIVE" if account_status else "INACTIVE"
+if account_status:
+    account_status_label = "ACTIVE"
+else:
+    account_status_label = "INACTIVE"
 print(f"Account Status: {account_status_label}")
 print()
 print("SECURITY ANALYSIS")
@@ -96,10 +87,19 @@ print(f"Failed Login Attempts: {failed_login_attempts}")
 print()
 print("THREAT DETECTION")
 print("----------------------------------------")
-if threats:
-    for threat in threats:
-        print(threat)
+if failed_login_attempts >= 5:
+    print("[CRITICAL] Multiple failed login attempts!")
+    print("[WARNING] Possible brute-force attack detected.")
 else:
+    if failed_login_attempts > 0:
+        print("[WARNING] Failed login attempts detected.")
+
+if password_assessment == "WEAK":
+    print("[WARNING] Weak password detected.")
+elif password_assessment == "MODERATE":
+    print("[WARNING] Password could be stronger.")
+
+if failed_login_attempts == 0 and password_assessment == "STRONG":
     print("[INFO] No immediate threats detected.")
 print()
 print("FINAL SECURITY STATUS")
