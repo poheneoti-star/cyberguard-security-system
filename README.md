@@ -1,4 +1,3 @@
-# cyberguard-security-system
 # CyberGuard v1.0
 ### Personal Account Security Monitoring System
 
